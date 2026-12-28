@@ -10,6 +10,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,600&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script>
+/* marca que o JS esta vivo; se script.js nao carregar em 4s o watchdog tira a
+   classe e o conteudo aparece sem animacao, em vez de ficar invisivel */
+(function(d){d.className+=" js";window.__haskelRevealGuard=setTimeout(function(){
+  d.className=d.className.replace(/\bjs\b/,"");},4000);})(document.documentElement);
+</script>
 </head>
 <body>
 
@@ -24,11 +30,9 @@
     </a>
     <ul class="nav-links">
       <li><a href="/book">Book</a></li>
+      <li><a href="services.html">Services &amp; Stone</a></li>
       <li><a href="offcuts.html" aria-current="page">Offcuts</a></li>
-      <li><a href="index.html#materials">Materials</a></li>
-      <li><a href="index.html#services">Services</a></li>
-      <li><a href="index.html#process">How it works</a></li>
-      <li><a href="index.html#contact">Contact</a></li>
+      <li><a href="about.html">About</a></li>
       <li class="keep"><a class="nav-cta" href="tel:0451083862">0451 083 862</a></li>
     </ul>
   </div>
@@ -203,7 +207,8 @@
         <h3>after something specific? <span class="it">tell us</span></h3>
         <p>If nothing on the rack fits, leave your number — new offcuts come in every week and we will call when one suits.</p>
       </div>
-      <form class="inline-form" data-lead="Offcuts page">
+      <form class="inline-form" data-lead="Offcuts page"
+            data-subject="Offcut enquiry - call back request" data-about="an offcut">
         <input type="tel" name="phone" placeholder="Your number" required>
         <button type="submit">Call me</button>
       </form>
@@ -212,35 +217,19 @@
 </section>
 
 <footer>
+  <div class="foot-nav">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services &amp; Stone</a>
+    <a href="offcuts.html">Offcuts</a>
+    <a href="about.html">About</a>
+    <a href="/book">Book</a>
+  </div>
   <p><b>Haskel Project Pty</b> · Stone install, fabrication and repairs</p>
   <p style="margin-top:8px"><a href="tel:0451083862">0451 083 862</a> · <a href="mailto:info.haskel@gmail.com">info.haskel@gmail.com</a></p>
   <p style="margin-top:14px;font-size:.82rem;opacity:.6">© 2026 Haskel Project Pty</p>
 </footer>
 
-<script>
-(function(){
-  "use strict";
-  var EMAIL = "info.haskel@gmail.com";
-
-  /* reveal on scroll */
-  var io = new IntersectionObserver(function(es){
-    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-  },{threshold:.12});
-  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
-
-  /* call-back forms open the email app with the details filled in */
-  document.querySelectorAll('form[data-lead]').forEach(function(f){
-    f.addEventListener('submit', function(ev){
-      ev.preventDefault();
-      var phone = f.querySelector('input[name="phone"]').value;
-      var src = f.getAttribute('data-lead');
-      var body = "Please call me back about an offcut.\n\nPhone: " + phone + "\nFrom: " + src;
-      window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Offcut enquiry - call back request") + "&body=" + encodeURIComponent(body);
-      f.reset();
-    });
-  });
-})();
-</script>
+<script src="script.js"></script>
 
 </body>
 </html>
