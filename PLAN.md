@@ -5,7 +5,7 @@ One list for the whole repository: the back office (`ops/`), the public site
 line when something new comes up, and keep the **Owner** honest — most of what
 is left is not code.
 
-Last reviewed: 2026-10-07
+Last reviewed: 2026-12-28
 
 **Owners:** `Haskel` = the business (accounts, photos, decisions) ·
 `Dev` = code changes in this repository
@@ -50,6 +50,12 @@ Settings shows sync as connected.
 
 ## 3. Public site — before it is promoted
 
+The site is four pages: **Home**, **Services & Stone**, **Offcuts** and
+**About** (the "Classic Three" direction picked from PR #5, plus the Offcuts
+page that already existed). The tabs are gone — Materials, Services and Why us
+are sections on `services.html` now. CSS and JS are shared across all four in
+`styles.css` and `script.js`.
+
 | # | Task | Owner | Status |
 |---|---|---|---|
 | 3.1 | Real photos into `haskel-site/images/` with the exact names in `images/LEIA-ME.txt` (hero, 6 materials, 8 services) | Haskel | ☐ |
@@ -57,6 +63,8 @@ Settings shows sync as connected.
 | 3.3 | Swap each `<div class="ph">` placeholder for an `<img>` once its photo exists | Dev | ☐ |
 | 3.4 | Four testimonials are still "Customer name — Placeholder": real ones, or remove the section | Haskel | ☐ |
 | 3.5 | `offcuts.html` shows six example cards: replace with real pieces (or link to live stock — see 5.2) | Haskel | ☐ |
+| 3.9 | ABN, licence number and public liability in the trade block on `about.html` — HTML comments until filled in; trade clients check these first | Haskel | ☐ |
+| 3.10 | Founding year and background in the mission paragraph on `about.html` | Haskel | ☐ |
 | 3.6 | Contact email is `info.haskel@gmail.com`: confirm, or move to `@haskelproject.com.au` | Haskel | ☐ |
 | 3.7 | Point the site's booking CTA at `ops.haskelproject.com.au/book` once 1.6 is live | Dev | ☐ |
 | 3.8 | Custom domain on the public site's Vercel project | Haskel | ☐ |
@@ -102,8 +110,8 @@ Old PRs drift further from `main` every week. Merge, rework or close.
 |---|---|---|---|
 | [#27](https://github.com/SilvaGabriel011/Haskel-Projects/pull/27) | Forgot PIN: one-time code emailed to the shared login | Review and merge — it closes a real gap in shared logins. Needs an email sender configured | ☐ |
 | [#11](https://github.com/SilvaGabriel011/Haskel-Projects/pull/11) | Label the nav button "Contact us" | Small; merge or close | ☐ |
-| [#5](https://github.com/SilvaGabriel011/Haskel-Projects/pull/5) | Four three-page site options with prototypes | Pick a direction, then close — it is a proposal, not a change to ship | ☐ |
-| [#4](https://github.com/SilvaGabriel011/Haskel-Projects/pull/4) | Tab panels size to content, "Why us" weight | Check it still applies to the current site; merge or close | ☐ |
+| [#5](https://github.com/SilvaGabriel011/Haskel-Projects/pull/5) | Four three-page site options with prototypes | **Done** — "Classic Three" chosen and applied to the current site; #5 closed as the proposal it was | ☑ |
+| [#4](https://github.com/SilvaGabriel011/Haskel-Projects/pull/4) | Tab panels size to content, "Why us" weight | **Obsolete** — the tabs are gone, Materials / Services / Why us are now sections on `services.html`. Close it | ☐ |
 
 ## 5. Next improvements — after go-live
 

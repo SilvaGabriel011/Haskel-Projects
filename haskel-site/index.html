@@ -10,6 +10,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,600&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script>
+/* marca que o JS esta vivo; se script.js nao carregar em 4s o watchdog tira a
+   classe e o conteudo aparece sem animacao, em vez de ficar invisivel */
+(function(d){d.className+=" js";window.__haskelRevealGuard=setTimeout(function(){
+  d.className=d.className.replace(/\bjs\b/,"");},4000);})(document.documentElement);
+</script>
 </head>
 <body>
 
@@ -24,12 +30,9 @@
     </a>
     <ul class="nav-links">
       <li><a href="/book">Book</a></li>
+      <li><a href="services.html">Services &amp; Stone</a></li>
       <li><a href="offcuts.html">Offcuts</a></li>
-      <li><a href="#materials">Materials</a></li>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#process">How it works</a></li>
-      <li><a href="#why">Why us</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="about.html">About</a></li>
       <li class="keep"><a class="nav-cta" href="tel:0451083862" aria-label="Contact us — call 0451 083 862">Contact us</a></li>
     </ul>
   </div>
@@ -62,118 +65,33 @@
       <p>That is the whole business. Single pieces, offcut stone and repairs — dealt straight with the stonemason doing the work. No middlemen, no inflated quotes.</p>
     </div>
 
-    <div class="tabs" role="tablist" aria-label="What we do">
-      <button class="tab" role="tab" id="tab-materials" aria-controls="materials" aria-selected="false" tabindex="-1">Materials</button>
-      <button class="tab" role="tab" id="tab-services" aria-controls="services" aria-selected="true" tabindex="0">Services</button>
-      <button class="tab" role="tab" id="tab-why" aria-controls="why" aria-selected="false" tabindex="-1">Why us</button>
+    <div class="grid">
+      <article class="svc feature reveal">
+        <div class="ph"><span>images/offcuts.jpg</span></div>
+        <div class="svc-body">
+          <span class="svc-tag">Our specialty</span>
+          <h3>Offcut projects</h3>
+          <p>Premium stone at a fraction of slab price. New offcuts land on the rack every week — <a href="offcuts.html">see what is in</a>.</p>
+        </div>
+      </article>
+      <article class="svc reveal">
+        <div class="ph"><span>images/vanity-tops.jpg</span></div>
+        <div class="svc-body">
+          <h3>Vanity tops</h3>
+          <p>Cut to fit your bathroom, with polished edges and cut-outs for basins and taps.</p>
+        </div>
+      </article>
+      <article class="svc reveal">
+        <div class="ph"><span>images/repairs.jpg</span></div>
+        <div class="svc-body">
+          <h3>Repairs</h3>
+          <p>Chips, cracks, scratches and dull spots brought back without a full replacement.</p>
+        </div>
+      </article>
     </div>
 
-    <div class="panels" id="panels">
-      <div class="panel" id="materials" role="tabpanel" aria-labelledby="tab-materials" hidden>
-        <div class="grid">
-          <div class="mat t1 reveal">
-            <div class="ph"><span>images/white-truffle.jpg</span></div>
-            <h3>white truffle</h3>
-            <p>Soft white, fine grain, matte or polished</p>
-          </div>
-          <div class="mat t2 reveal">
-            <div class="ph"><span>images/concreto-grigio.jpg</span></div>
-            <h3>concreto grigio</h3>
-            <p>Concrete look, warm grey, low sheen</p>
-          </div>
-          <div class="mat t3 reveal">
-            <div class="ph"><span>images/sintered-stone.jpg</span></div>
-            <h3>sintered stone</h3>
-            <p>Heat proof, stain proof, ultra thin profile</p>
-          </div>
-          <div class="mat t4 reveal">
-            <div class="ph"><span>images/calacatta-gold.jpg</span></div>
-            <h3>calacatta gold</h3>
-            <p>Bright white with warm gold veining</p>
-          </div>
-          <div class="mat t5 reveal">
-            <div class="ph"><span>images/nero-assoluto.jpg</span></div>
-            <h3>nero assoluto</h3>
-            <p>Deep black, satin finish, clean edges</p>
-          </div>
-          <div class="mat t6 reveal">
-            <div class="ph"><span>images/carrara-mist.jpg</span></div>
-            <h3>carrara mist</h3>
-            <p>Light grey veining on a soft white base</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="panel" id="services" role="tabpanel" aria-labelledby="tab-services">
-        <div class="grid">
-          <article class="svc feature reveal">
-            <div class="ph"><span>images/offcuts.jpg</span></div>
-            <div class="svc-body">
-              <span class="svc-tag">Our specialty</span>
-              <h3>Offcut projects</h3>
-              <p>Premium stone at a fraction of slab price. New offcuts land on the rack every week — <a href="offcuts.html">see what is in</a>.</p>
-            </div>
-          </article>
-          <article class="svc reveal">
-            <div class="ph"><span>images/vanity-tops.jpg</span></div>
-            <div class="svc-body">
-              <h3>Vanity tops</h3>
-              <p>Cut to fit your bathroom, with polished edges and cut-outs for basins and taps.</p>
-            </div>
-          </article>
-          <article class="svc reveal">
-            <div class="ph"><span>images/benchtops.jpg</span></div>
-            <div class="svc-body">
-              <h3>Benchtops</h3>
-              <p>Kitchens, bars and sideboards. Measured, fabricated and installed clean.</p>
-            </div>
-          </article>
-          <article class="svc reveal">
-            <div class="ph"><span>images/tv-units.jpg</span></div>
-            <div class="svc-body">
-              <h3>TV units &amp; furniture</h3>
-              <p>Stone tops and cladding for TV units, coffee tables and custom pieces.</p>
-            </div>
-          </article>
-          <article class="svc reveal">
-            <div class="ph"><span>images/master-suite.jpg</span></div>
-            <div class="svc-body">
-              <h3>Ensuite, laundry &amp; pantry</h3>
-              <p>Benchtops, splashbacks and shelving sorted in a single visit.</p>
-            </div>
-          </article>
-          <article class="svc reveal">
-            <div class="ph"><span>images/repairs.jpg</span></div>
-            <div class="svc-body">
-              <h3>Repairs</h3>
-              <p>Chips, cracks, scratches and dull spots brought back without a full replacement.</p>
-            </div>
-          </article>
-          <article class="svc reveal">
-            <div class="ph"><span>images/cutouts.jpg</span></div>
-            <div class="svc-body">
-              <h3>Cut-outs &amp; adjustments</h3>
-              <p>We modify your existing top in place for a new cooktop or sink.</p>
-            </div>
-          </article>
-          <article class="svc reveal">
-            <div class="ph"><span>images/top-removal.jpg</span></div>
-            <div class="svc-body">
-              <h3>Top removal</h3>
-              <p>Old tops taken out cleanly and safely, ready for your renovation.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-
-      <div class="panel" id="why" role="tabpanel" aria-labelledby="tab-why" hidden>
-        <div class="why-grid">
-          <div class="why-item reveal"><h3>Small jobs are the job</h3><p>Most fabricators only want full kitchens and turn the rest away. Single pieces are what we are set up for.</p></div>
-          <div class="why-item reveal"><h3>Offcuts save real money</h3><p>Premium stone at a fraction of full slab cost. New offcuts on the rack every week.</p></div>
-          <div class="why-item reveal"><h3>20mm specialists</h3><p>The most common thickness for modern benchtops and vanities.</p></div>
-          <div class="why-item reveal"><h3>Repair before replace</h3><p>Chips and cracks can often be fixed for far less than a new top.</p></div>
-        </div>
-      </div>
+    <div style="text-align:center;margin-top:40px" class="reveal">
+      <a class="btn ghost" href="services.html">All eight services &amp; the stone range &rarr;</a>
     </div>
 
     <div class="lead-band reveal">
@@ -211,6 +129,21 @@
   </div>
 </section>
 
+<section style="background:var(--white)">
+  <div class="wrap">
+    <div class="split">
+      <div class="reveal"><div class="ph"><span>images/about-portrait.jpg</span></div></div>
+      <div class="reveal">
+        <span class="eyebrow">Who you're dealing with</span>
+        <h2 class="dsp">one mason, <span class="it">start to finish</span></h2>
+        <p>Haskel Project is a small stonemasonry outfit built around the jobs the big shops price themselves out of — a single vanity, one benchtop, a cut-out for a new cooktop, a chip that does not need a whole new slab.</p>
+        <p class="quote">Good stone should not be reserved for whole-kitchen budgets.</p>
+        <div style="margin-top:28px"><a class="btn ghost" href="about.html">Our mission &amp; values &rarr;</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="shared">
   <div class="wrap reveal">
     <span class="eyebrow">Every room</span>
@@ -221,50 +154,7 @@
       <span class="chip">in the living room</span>
     </div>
     <p class="body">A new vanity, a benchtop for the bar, a stone top for the hall table. If it is stone and it needs cutting, we will take the job.</p>
-    <div style="margin-top:28px"><a class="btn" href="#contact">Tell us about your job</a></div>
-  </div>
-</section>
-
-<section id="recent" class="compact">
-  <div class="wrap">
-    <div class="rail-top">
-      <div class="sec-head tight reveal" style="text-align:left;margin:0;max-width:none">
-        <span class="eyebrow">Recent work</span>
-        <h2 class="dsp" style="font-size:clamp(2rem,4.4vw,3.2rem)">swipe through the <span class="it">jobs</span></h2>
-      </div>
-      <div class="rail-nav">
-        <button class="rail-btn" type="button" data-rail="recentRail" data-dir="-1" aria-label="Previous jobs">&#8249;</button>
-        <button class="rail-btn" type="button" data-rail="recentRail" data-dir="1" aria-label="Next jobs">&#8250;</button>
-      </div>
-    </div>
-
-    <div class="rail" id="recentRail" tabindex="0" role="group" aria-label="Recent jobs, scrolls horizontally">
-      <article class="job reveal">
-        <div class="ph"><span>images/job-1.jpg</span></div>
-        <div class="job-body"><h3>Stone counter resurface</h3><span class="loc">Placeholder &middot; suburb</span></div>
-      </article>
-      <article class="job reveal">
-        <div class="ph"><span>images/job-2.jpg</span></div>
-        <div class="job-body"><h3>Laundry benchtop refresh</h3><span class="loc">Placeholder &middot; suburb</span></div>
-      </article>
-      <article class="job reveal">
-        <div class="ph"><span>images/job-3.jpg</span></div>
-        <div class="job-body"><h3>Vanity top replacement</h3><span class="loc">Placeholder &middot; suburb</span></div>
-      </article>
-      <article class="job reveal">
-        <div class="ph"><span>images/job-4.jpg</span></div>
-        <div class="job-body"><h3>Kitchen island top</h3><span class="loc">Placeholder &middot; suburb</span></div>
-      </article>
-      <article class="job reveal">
-        <div class="ph"><span>images/job-5.jpg</span></div>
-        <div class="job-body"><h3>Cooktop cut-out</h3><span class="loc">Placeholder &middot; suburb</span></div>
-      </article>
-      <article class="job reveal">
-        <div class="ph"><span>images/job-6.jpg</span></div>
-        <div class="job-body"><h3>Offcut hall table top</h3><span class="loc">Placeholder &middot; suburb</span></div>
-      </article>
-    </div>
-    <!-- PLACEHOLDER: troque titulo e bairro de cada card pelos trabalhos reais antes de divulgar -->
+    <div style="margin-top:28px"><a class="btn" href="/book">Book a free measure</a></div>
   </div>
 </section>
 
@@ -319,7 +209,7 @@
         <div class="who">Customer name<span class="ph-note">Placeholder</span></div>
       </div>
     </div>
-    <!-- PLACEHOLDER: preencha GOOGLE_REVIEW_URL no script e troque os textos pelos comentarios reais.
+    <!-- PLACEHOLDER: preencha GOOGLE_REVIEW_URL em script.js e troque os textos pelos comentarios reais.
          Enquanto a URL estiver vazia os cards nao viram link, para nao entregar link morto. -->
   </div>
 </section>
@@ -330,7 +220,7 @@
       <span class="eyebrow">Free quote</span>
       <h2 class="dsp">let's talk about <span class="it">your job</span></h2>
       <div class="rule"></div>
-      <p>Photos and rough sizes help us quote faster. We usually reply the same day.</p>
+      <p>The fastest way is to <a href="/book" style="color:var(--blush)">book a free measure</a>. Prefer to write? Photos and rough sizes help us quote faster, and we usually reply the same day.</p>
     </div>
     <div class="contact-grid">
       <div class="c-card reveal">
@@ -353,6 +243,13 @@
 </section>
 
 <footer>
+  <div class="foot-nav">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services &amp; Stone</a>
+    <a href="offcuts.html">Offcuts</a>
+    <a href="about.html">About</a>
+    <a href="/book">Book</a>
+  </div>
   <p><b>Haskel Project Pty</b> · Stone install, fabrication and repairs</p>
   <p style="margin-top:8px"><a href="tel:0451083862">0451 083 862</a> · <a href="mailto:info.haskel@gmail.com">info.haskel@gmail.com</a></p>
   <p style="margin-top:14px;font-size:.82rem;opacity:.6">© 2026 Haskel Project Pty</p>
@@ -373,249 +270,6 @@
   </div>
 </div>
 
-<script>
-(function(){
-  var EMAIL = "info.haskel@gmail.com";
-
-  /* PREENCHA: link do perfil no Google (ex.: "https://g.page/r/SEU-ID/review").
-     Enquanto estiver vazio os cards de review nao viram link. */
-  var GOOGLE_REVIEW_URL = "";
-
-  function store(k,v){ try{ if(v===undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k,v); }catch(e){ return null; } }
-
-  /* reveal on scroll */
-  var io = new IntersectionObserver(function(es){
-    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-  },{threshold:.12});
-  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
-
-  /* nav highlight */
-  var secs = document.querySelectorAll('section[id]');
-  window.addEventListener('scroll', function(){
-    var y = window.scrollY + 120, cur = '';
-    secs.forEach(function(s){ if(s.offsetTop <= y) cur = s.id; });
-    document.querySelectorAll('.nav-links a').forEach(function(a){
-      var href = a.getAttribute('href');
-      /* os links das abas apontam para paineis, nao para secoes: so acendem
-         quando o bloco #work esta na altura de leitura, e quem manda e a aba ativa */
-      if(panelIds.indexOf(href) > -1) a.classList.toggle('on', cur === 'work' && href === '#'+activePanel());
-      else a.classList.toggle('on', href === '#'+cur);
-    });
-  }, {passive:true});
-
-  /* lead forms -> prefilled email */
-  document.querySelectorAll('form[data-lead]').forEach(function(f){
-    f.addEventListener('submit', function(ev){
-      ev.preventDefault();
-      var phone = f.querySelector('input[name=phone]').value.trim();
-      if(!phone) return;
-      var src = f.getAttribute('data-lead');
-      var body = "Hi Haskel Project,\n\nPlease call me back about a quote.\n\nPhone: " + phone + "\nFrom: " + src + "\n";
-      window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Call back request - 10% off first job") + "&body=" + encodeURIComponent(body);
-      var ok = document.getElementById('mok');
-      if(ok && f.closest('.modal')) ok.style.display = 'block';
-      f.reset();
-    });
-  });
-
-  /* quote form -> prefilled email */
-  var qf = document.getElementById('quoteForm');
-  if(qf) qf.addEventListener('submit', function(ev){
-    ev.preventDefault();
-    var n = qf.name.value.trim(), p = qf.phone.value.trim(), j = qf.job.value.trim();
-    var body = "Name: " + n + "\nPhone: " + p + "\n\nJob:\n" + j + "\n";
-    window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Quote request from " + n) + "&body=" + encodeURIComponent(body);
-  });
-
-
-  /* ---------- abas (Materials / Services / Why us) ---------- */
-  var tabs = [].slice.call(document.querySelectorAll('.tab'));
-  var panels = document.getElementById('panels');
-
-  function selectTab(id, focus){
-    var found = false;
-    tabs.forEach(function(t){
-      var on = t.getAttribute('aria-controls') === id;
-      if(on) found = true;
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
-      t.tabIndex = on ? 0 : -1;
-      var panel = document.getElementById(t.getAttribute('aria-controls'));
-      if(panel) panel.hidden = !on;
-      if(on && focus) t.focus();
-    });
-    if(found){ syncNav(id); applyPanelLock(id); }
-    return found;
-  }
-
-  /* os links da nav continuam apontando para #materials / #services / #why,
-     que agora sao os paineis: destacamos pelo painel ativo, nao pela rolagem */
-  var panelIds = ['#materials','#services','#why'];
-  function activePanel(){
-    for(var i=0;i<tabs.length;i++) if(tabs[i].getAttribute('aria-selected') === 'true') return tabs[i].getAttribute('aria-controls');
-    return '';
-  }
-  function syncNav(id){
-    document.querySelectorAll('.nav-links a').forEach(function(a){
-      var href = a.getAttribute('href');
-      if(panelIds.indexOf(href) > -1) a.classList.toggle('on', href === '#'+id);
-    });
-  }
-
-  tabs.forEach(function(t, i){
-    t.addEventListener('click', function(){ selectTab(t.getAttribute('aria-controls')); });
-    t.addEventListener('keydown', function(e){
-      var next = null;
-      if(e.key === 'ArrowRight') next = tabs[(i+1) % tabs.length];
-      else if(e.key === 'ArrowLeft') next = tabs[(i-1+tabs.length) % tabs.length];
-      else if(e.key === 'Home') next = tabs[0];
-      else if(e.key === 'End') next = tabs[tabs.length-1];
-      if(next){ e.preventDefault(); selectTab(next.getAttribute('aria-controls'), true); }
-    });
-  });
-
-  /* trava a altura no painel mais alto para a pagina nao pular ao trocar de aba.
-     Why us fica de fora: sao 4 blocos curtos de texto, e travado na altura de
-     Services ele ficava com um buraco enorme embaixo */
-  var lockedHeight = '';
-  function applyPanelLock(id){
-    if(panels) panels.style.minHeight = id === 'why' ? '' : lockedHeight;
-  }
-  function lockPanelHeight(){
-    if(!panels) return;
-    lockedHeight = '';
-    panels.style.minHeight = '';
-    if(window.innerWidth < 760) return;
-    var tallest = 0;
-    tabs.forEach(function(t){
-      var id = t.getAttribute('aria-controls');
-      var pn = document.getElementById(id);
-      if(!pn || id === 'why') return;
-      var wasHidden = pn.hidden;
-      pn.hidden = false;
-      tallest = Math.max(tallest, pn.getBoundingClientRect().height);
-      pn.hidden = wasHidden;
-    });
-    if(tallest) lockedHeight = Math.round(tallest) + 'px';
-    applyPanelLock(activePanel());
-  }
-
-  /* hash na URL e cliques da nav abrem a aba certa */
-  function openFromHash(scroll){
-    var id = (location.hash || '').replace('#','');
-    if(panelIds.indexOf('#'+id) > -1 && selectTab(id)){
-      if(scroll){ var w = document.getElementById('work'); if(w) w.scrollIntoView({behavior:'smooth'}); }
-      return true;
-    }
-    return false;
-  }
-
-  document.querySelectorAll('.nav-links a').forEach(function(a){
-    var href = a.getAttribute('href');
-    if(panelIds.indexOf(href) === -1) return;
-    a.addEventListener('click', function(e){
-      e.preventDefault();
-      selectTab(href.replace('#',''));
-      var w = document.getElementById('work');
-      if(w) w.scrollIntoView({behavior:'smooth'});
-      if(history.replaceState) history.replaceState(null, '', href);
-    });
-  });
-  window.addEventListener('hashchange', function(){ openFromHash(true); });
-
-  if(tabs.length){
-    if(!openFromHash(false)) syncNav('services');
-    lockPanelHeight();
-    window.addEventListener('resize', lockPanelHeight, {passive:true});
-  }
-
-  /* ---------- comparador antes / depois ---------- */
-  var ba = document.getElementById('ba'), baRange = document.getElementById('baRange');
-  if(ba && baRange){
-    var moveTo = function(clientX){
-      var r = ba.getBoundingClientRect();
-      if(!r.width) return;
-      var v = Math.max(0, Math.min(100, (clientX - r.left) / r.width * 100));
-      baRange.value = v;
-      ba.style.setProperty('--pos', v + '%');
-    };
-    var onMove = function(e){ moveTo(e.clientX); };
-    /* o range fica por cima e invisivel: serve de controle de teclado e de ARIA.
-       o arrasto e proprio, com pointer capture, para funcionar em toda a area
-       e mapear a posicao exatamente (o thumb nativo tem folga nas pontas) */
-    ba.addEventListener('pointerdown', function(e){
-      e.preventDefault();
-      baRange.focus();
-      try{ ba.setPointerCapture(e.pointerId); }catch(err){}
-      ba.addEventListener('pointermove', onMove);
-      moveTo(e.clientX);
-    });
-    var endDrag = function(e){
-      ba.removeEventListener('pointermove', onMove);
-      try{ ba.releasePointerCapture(e.pointerId); }catch(err){}
-    };
-    ba.addEventListener('pointerup', endDrag);
-    ba.addEventListener('pointercancel', endDrag);
-    /* teclado e leitores de tela passam por aqui */
-    baRange.addEventListener('input', function(){
-      ba.style.setProperty('--pos', parseFloat(baRange.value) + '%');
-    });
-    ba.style.setProperty('--pos', parseFloat(baRange.value) + '%');
-  }
-
-  /* ---------- trilhos horizontais (trabalhos + reviews) ---------- */
-  document.querySelectorAll('.rail').forEach(function(rail){
-    var btns = document.querySelectorAll('[data-rail="' + rail.id + '"]');
-    function refresh(){
-      var max = rail.scrollWidth - rail.clientWidth - 1;
-      btns.forEach(function(b){
-        var dir = parseInt(b.getAttribute('data-dir'), 10);
-        b.disabled = dir < 0 ? rail.scrollLeft <= 0 : rail.scrollLeft >= max;
-      });
-    }
-    btns.forEach(function(b){
-      b.addEventListener('click', function(){
-        var card = rail.firstElementChild;
-        var step = card ? card.getBoundingClientRect().width + 24 : rail.clientWidth * .8;
-        rail.scrollBy({ left: step * parseInt(b.getAttribute('data-dir'), 10), behavior: 'smooth' });
-      });
-    });
-    rail.addEventListener('scroll', refresh, {passive:true});
-    window.addEventListener('resize', refresh, {passive:true});
-    refresh();
-  });
-
-  /* ---------- reviews: so viram link quando a URL estiver preenchida ---------- */
-  if(GOOGLE_REVIEW_URL){
-    document.querySelectorAll('[data-review]').forEach(function(card){
-      var link = document.createElement('a');
-      link.className = card.className;
-      link.href = GOOGLE_REVIEW_URL;
-      link.target = '_blank';
-      link.rel = 'noopener';
-      link.innerHTML = card.innerHTML +
-        '<span class="go">Read on Google <span aria-hidden="true">&#8594;</span></span>';
-      card.parentNode.replaceChild(link, card);
-      io.observe(link);
-    });
-  }
-
-  /* scroll popup */
-  var ov = document.getElementById('ov'), shown = store('haskel_pop') === '1';
-  function open(){ if(shown) return; shown = true; store('haskel_pop','1'); ov.classList.add('show'); }
-  function close(){ ov.classList.remove('show'); }
-  document.getElementById('mx').addEventListener('click', close);
-  document.getElementById('ml').addEventListener('click', function(e){ e.preventDefault(); close(); });
-  ov.addEventListener('click', function(e){ if(e.target === ov) close(); });
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') close(); });
-
-  var fired = false;
-  window.addEventListener('scroll', function(){
-    if(fired) return;
-    var d = document.body.scrollHeight - window.innerHeight;
-    if(d > 0 && window.scrollY / d > 0.28){ fired = true; open(); }
-  }, {passive:true});
-  setTimeout(function(){ if(!fired){ fired = true; open(); } }, 25000);
-})();
-</script>
+<script src="script.js"></script>
 </body>
 </html>
