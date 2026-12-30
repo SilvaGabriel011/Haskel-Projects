@@ -5,7 +5,7 @@ One list for the whole repository: the back office (`ops/`), the public site
 line when something new comes up, and keep the **Owner** honest — most of what
 is left is not code.
 
-Last reviewed: 2026-10-07
+Last reviewed: 2026-12-30
 
 **Owners:** `Haskel` = the business (accounts, photos, decisions) ·
 `Dev` = code changes in this repository
@@ -100,10 +100,22 @@ Old PRs drift further from `main` every week. Merge, rework or close.
 
 | PR | What | Suggested action | Status |
 |---|---|---|---|
-| [#27](https://github.com/SilvaGabriel011/Haskel-Projects/pull/27) | Forgot PIN: one-time code emailed to the shared login | Review and merge — it closes a real gap in shared logins. Needs an email sender configured | ☐ |
-| [#11](https://github.com/SilvaGabriel011/Haskel-Projects/pull/11) | Label the nav button "Contact us" | Small; merge or close | ☐ |
-| [#5](https://github.com/SilvaGabriel011/Haskel-Projects/pull/5) | Four three-page site options with prototypes | Pick a direction, then close — it is a proposal, not a change to ship | ☐ |
-| [#4](https://github.com/SilvaGabriel011/Haskel-Projects/pull/4) | Tab panels size to content, "Why us" weight | Check it still applies to the current site; merge or close | ☐ |
+| [#31](https://github.com/SilvaGabriel011/Haskel-Projects/pull/31) | Split the site into four pages: Home, Services & Stone, Offcuts, About | Draft. Decide whether this supersedes #5 and #4, then close those | ☐ |
+| [#4](https://github.com/SilvaGabriel011/Haskel-Projects/pull/4) | Tab panels size to content, "Why us" weight | Draft, and the "Why us" half has since landed on `main` (`9b5ca42`). Check what is left; merge or close | ☐ |
+| ~~[#27](…/pull/27)~~ | Forgot PIN | Merged (`f3d213b`) | ☑ |
+| ~~[#11](…/pull/11)~~ | Nav button "Contact us" | Merged (`82ae6c4`) | ☑ |
+| ~~[#5](…/pull/5)~~ | Four three-page site options | Closed without merging | ☑ |
+
+## 4b. Deploy safety — before section 1, not after
+
+Both were harmless only while there was no production database. Section 1
+creates one.
+
+| # | Task | Owner | Status |
+|---|---|---|---|
+| 4b.1 | `migrate-on-deploy.mjs` only migrates when `VERCEL_ENV=production`. It used to skip on preview but fall **through** when the variable was absent, so a `vercel-build` run anywhere but Vercel would migrate whatever `DIRECT_URL` pointed at | Dev | ☑ |
+| 4b.2 | Every page in a preview says it is reading the live database (previews share `DATABASE_URL`; they skip migrations, so the schema is safe but the rows are real) | Dev | ☑ |
+| 4b.3 | `prisma.config.ts` treats an empty `DIRECT_URL` as unset. `??` only falls back on *undefined*, and `.env.example` ships it empty — so copying the example as the README says, then migrating, failed with "Connection url is empty" | Dev | ☑ |
 
 ## 5. Next improvements — after go-live
 
@@ -118,6 +130,7 @@ use shows they matter.
 | 5.4 | Add suburbs to `ops/lib/suburbs.ts` as unrecognised ones show up on the schedule | Grouping silently skips unknown suburbs | ☐ |
 | 5.5 | Revisit the board thresholds (3 days amber / 5 red) after a month of real jobs | They were judgement calls | ☐ |
 | 5.6 | Backups: confirm Supabase point-in-time recovery or scheduled dumps | Real data has no other copy | ☐ |
+| 5.7 | Give previews their own Supabase project; set `DATABASE_URL` for the Preview environment only | Today a branch preview reads and writes the real rows; 4b.2 only warns about it | ☐ |
 
 ## 6. Keep it healthy — ongoing
 

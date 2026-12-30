@@ -401,9 +401,17 @@ This is a second, separate project in the same repository.
 5. Deploy, then Settings → Domains → add `ops.haskelproject.com.au`
 
 Production deploys apply pending migrations before building
-(`scripts/migrate-on-deploy.mjs`). Preview deploys never touch the schema, so a
-branch cannot change the live database. Functions run in Sydney (`syd1`,
-`vercel.json`); keep the Supabase project in Sydney too.
+(`scripts/migrate-on-deploy.mjs`). Only a deploy where Vercel sets
+`VERCEL_ENV=production` migrates: a preview, and a `vercel-build` run anywhere
+other than Vercel, skip it. Functions run in Sydney (`syd1`, `vercel.json`);
+keep the Supabase project in Sydney too.
+
+> **A preview shares the live database.** Previews never migrate, so the
+> *schema* is safe — but Vercel gives them the same `DATABASE_URL`, so the
+> *rows* are the real ones. Anything changed while clicking through a branch
+> preview changes real jobs. Every page in a preview says so. The fix is to
+> give previews their own Supabase project and set `DATABASE_URL` for the
+> Preview environment only; until then, treat a preview as live.
 
 The existing `haskel-projects` project is untouched and keeps serving the
 public site from `haskel-site/`.

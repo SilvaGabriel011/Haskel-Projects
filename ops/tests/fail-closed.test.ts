@@ -72,6 +72,27 @@ describe("demo mode", () => {
   });
 });
 
+describe("a branch preview", () => {
+  // Previews share DATABASE_URL with production, so one is reading and writing
+  // real jobs while looking exactly like the live app. The banner saying so is
+  // the only thing between a click and real data, which makes "is this a
+  // preview" worth pinning down rather than eyeballing.
+  it("is only the exact string 'preview'", async () => {
+    for (const v of [undefined, "", "production", "development", "Preview", "PREVIEW", "preview "]) {
+      process.env = { ...ORIGINAL };
+      setEnv("VERCEL_ENV", v);
+      const { isPreviewDeploy } = await freshStaff();
+      assert.equal(isPreviewDeploy(), false, `VERCEL_ENV=${JSON.stringify(v)} is not a preview`);
+    }
+  });
+
+  it("is recognised when Vercel says so", async () => {
+    setEnv("VERCEL_ENV", "preview");
+    const { isPreviewDeploy } = await freshStaff();
+    assert.equal(isPreviewDeploy(), true);
+  });
+});
+
 describe("the file people copy", () => {
   it("does not ship demo sign-in switched on", async () => {
     const { readFileSync } = await import("node:fs");
