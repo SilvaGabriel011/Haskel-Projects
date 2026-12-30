@@ -13,6 +13,22 @@ export function demoModeEnabled(): boolean {
 }
 
 /**
+ * Is this a Vercel branch preview?
+ *
+ * Previews share DATABASE_URL with production, so a preview reads and writes
+ * the real data while looking identical to the live app. They are blocked from
+ * migrating (scripts/migrate-on-deploy.mjs), which protects the schema but not
+ * the rows. Until previews get their own database, the least we can do is say
+ * so on every page.
+ *
+ * Exact-string only, like demoModeEnabled: a near miss must read as "not a
+ * preview" rather than half-enable a warning.
+ */
+export function isPreviewDeploy(): boolean {
+  return process.env.VERCEL_ENV === "preview";
+}
+
+/**
  * The Workspace domain sign-in is pinned to. When set, a Google account from
  * any other domain is refused even if it is on the staff list.
  */

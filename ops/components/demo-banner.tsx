@@ -1,13 +1,14 @@
-import { demoModeEnabled, workspaceDomain } from "@/lib/access-config";
+import { demoModeEnabled, isPreviewDeploy, workspaceDomain } from "@/lib/access-config";
 
 /**
- * Demo mode and a missing domain lock are both easy to leave switched on by
- * accident. Neither is allowed to be invisible.
+ * Demo mode, a missing domain lock and a branch preview are all easy to be in
+ * without noticing. None of them is allowed to be invisible.
  */
 export function DemoBanner() {
   const demo = demoModeEnabled();
   const noDomainLock = !workspaceDomain();
-  if (!demo && !noDomainLock) return null;
+  const preview = isPreviewDeploy();
+  if (!demo && !noDomainLock && !preview) return null;
 
   return (
     <div role="status" className="border-b border-rose bg-blush px-5 py-2.5 text-xs">
@@ -24,6 +25,12 @@ export function DemoBanner() {
             <b>Sign-in is not domain-locked.</b> Set{" "}
             <code className="rounded bg-white px-1.5 py-0.5">GOOGLE_WORKSPACE_DOMAIN</code> so only
             your company can sign in.
+          </span>
+        ) : null}
+        {preview ? (
+          <span>
+            <b>Preview build.</b> This is a branch preview reading the live database. Anything you
+            change here changes the real data.
           </span>
         ) : null}
       </div>
